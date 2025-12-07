@@ -330,7 +330,8 @@ void realizarEmprestimo(int op) {
     acha = 0;
 
     do {
-        printf("Digite o código do livro: ");
+        i = 0;
+        printf("Digite o código do livro ou 0 para voltar ao menu: ");
         scanf("%d", &codLivro);
 
         while (acha == 0 && i < totalLivros) {
@@ -339,16 +340,21 @@ void realizarEmprestimo(int op) {
                 acha = 1;
             } else i++;
         }
-        if (acha == 0) printf("Livro não encontrado");
-        else printf("Titulo: %s\nAutor: %s\n", acervo[i].titulo, acervo[i].autor);
-    } while (acha == 0);
+        if (acha == 1) printf("Titulo: %s\nAutor: %s\n", acervo[i].titulo, acervo[i].autor);
+        else printf("Código não registrado\n");
+    } while (acha == 0 && codLivro != 0);
+    if (codLivro == 0) {
+        printf("Voltando para o menu principal...");
+        return;
+    }
     if (acervo[codLivro - 1].livros_disponiveis > 0) {
         acervo[codLivro - 1].status = 0;
-        j = 0;
+
         acha = 0;
 
         do {
-            printf("Digite a matrícula do aluno: ");
+            j = 0;
+            printf("Digite a matrícula do aluno ou 0 para voltar ao menu principal: ");
             scanf("%d", &matriculaAluno);
 
             while (acha == 0 && j < totalUsuarios) {
@@ -357,7 +363,13 @@ void realizarEmprestimo(int op) {
                     acha = 1;
                 } else j++;
             }
-        } while (acha == 0);
+            if (acha == 1) printf("Nome do usuário: %s\n", usuarios[matriculaAluno - 1].nome);
+            else printf("Usuário não cadastrado.\n");
+        } while (acha == 0 && matriculaAluno != 0);
+        if (matriculaAluno == 0) {
+            printf("Voltando para o menu principal...\n");
+            return;
+        }
 
         emprestimos[totalEmprestimos].codigoEmprestimo = totalEmprestimos + 1;
         printf("Digite a data do empréstimo (DD MM AAAA): ");
@@ -382,10 +394,7 @@ void realizarEmprestimo(int op) {
         printf("Data devolução: %s\n", emprestimos[totalEmprestimos].dataDevolucao);
         printf("Arquivo gravado em : %s\n", caminho);
         totalEmprestimos++;
-    } else {
-        printf("Livro indisponível para empréstimo\n");
-        return;
-    }
+    } else printf("Livro indisponível para empréstimo\n");
 }
 
 void atualizarData(char *data) {
@@ -703,13 +712,13 @@ void livrosMaisEmprestados() {
     }
 }
 
-void extenderEmprestimo() {
+void estenderEmprestimo() {
     int codEmp, acha = 0;
     do {
         printf("Digite o código do empréstimo ou 0 para encerrar a busca: ");
         scanf("%d", &codEmp);
 
-        if (codEmp == emprestimos[codEmp -1].codigoEmprestimo) {
+        if (codEmp == emprestimos[codEmp - 1].codigoEmprestimo) {
             printf("Emprestimo encontrado!\n");
             acha = 1;
         }
@@ -733,7 +742,7 @@ void funcoesAvancadas() {
     printf("Funções avançadas\n");
     do {
         printf("1 - Livros mais emprestados.\n"
-            "2 - Extender empréstimo.\n"
+            "2 - Estender empréstimo.\n"
             "0 - Voltar para o menu principal\n");
         scanf("%d", &op);
 
@@ -742,7 +751,7 @@ void funcoesAvancadas() {
                 livrosMaisEmprestados();
                 break;
             case 2:
-                extenderEmprestimo();
+                estenderEmprestimo();
                 break;
             default:
                 printf("Opção incorreta");
